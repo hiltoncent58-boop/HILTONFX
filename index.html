@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hilton - Login</title>
+    <link rel="stylesheet" href="loginstyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+	  <style>
+        /* Previous styles remain unchanged */
+        /* Add loading animation */
+        .loader {
+            display: none;
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid #FFD700;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="login-container">
+        <div class="logo">
+            <i class="fas fa-lock"></i>
+            <h1>HILTONFX</h1>
+        </div>
+        
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="username" placeholder="Username" required>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-key"></i>
+                <input type="password" id="password" placeholder="Password" required>
+                <div class="loader" id="loader"></div>
+            </div>
+    
+<div class="remember-me">
+    <input type="checkbox" id="remember" name="remember">
+    <label for="remember">Remember Me</label>
+</div>
+          <button type="submit" class="btn-login">
+                <span id="buttonText">Sign In</span>
+            </button>
+            
+            <div class="divider">OR</div>
+            
+            <a href="#" class="btn-login google-login">
+                <i class="fab fa-google"></i>
+                Sign In with Google
+            </a>
+
+            <div class="links">
+                <a href="register.html">Create Account</a>
+                <a href="#">Forgot Password?</a>
+            </div>
+        </form>
+    </div>
+
+   
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            const loader = document.getElementById('loader');
+            const buttonText = document.getElementById('buttonText');
+
+            // Show loading state
+            loader.style.display = 'block';
+            buttonText.textContent = 'Authenticating...';
+
+            try {
+                const response = await fetch('http://localhost:3000/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password, remember })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || 'Login failed');
+                }
+
+                const { token } = await response.json();
+
+                // Store token based on "Remember Me" choice
+                remember ? localStorage.setItem('authToken', token) 
+                         : sessionStorage.setItem('authToken', token);
+
+                window.location.href = 'dash.html';
+            } catch (error) {
+                alert(error.message);
+            } finally {
+                loader.style.display = 'none';
+                buttonText.textContent = 'Sign In';
+            }
+        });
+
+        // Redirect if already logged in
+        if (localStorage.getItem('authToken') || sessionStorage.getItem('authToken')) {
+            window.location.href = 'dash.html';
+        }
+    </script>
+</body>
+</html>

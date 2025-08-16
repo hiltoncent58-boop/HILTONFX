@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Verification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        .success { color: #4CAF50; }
+        .error { color: #f44336; }
+    </style>
+</head>
+<body>
+    <div id="message">
+        <p>Verifying your email...</p>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+
+        fetch(`http://localhost:3000/api/verify-email?token=${token}`)
+            .then(response => response.text())
+            .then(text => {
+                document.getElementById('message').innerHTML = 
+                    `<p class="success">${text}</p>
+                     <p><a href="index.html">Go to Login</a></p>`;
+            })
+            .catch(() => {
+                document.getElementById('message').innerHTML = 
+                    '<p class="error">Email verification failed</p>';
+            });
+    </script>
+</body>
+</html>

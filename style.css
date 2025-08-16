@@ -1,0 +1,126 @@
+/* Base Styles */
+
+
+.section-title {
+    text-align: center;
+    color: #2b2d42;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Plan Container */
+.plan-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Investment Cards */
+.investment-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.investment-card:hover {
+    transform: translateY(-5px);
+}
+
+.plan-header {
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.plan-tier {
+    color: #2b2d42;
+    font-size: 1.8rem;
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+}
+
+.starting-price {
+    color: #4a4e69;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* Features List */
+.plan-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+}
+
+.feature-item {
+    color: #4a4e69;
+    padding: 0.8rem 0;
+    font-size: 1rem;
+    border-bottom: 1px dashed rgba(0,0,0,0.1);
+}
+
+.feature-item:last-child {
+    border-bottom: none;
+}
+
+/* CTA Buttons */
+.cta-button {
+    width: 100%;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #2b2d42;
+    color: white;
+}
+
+.cta-button:hover {
+    background: #4a4e69;
+    transform: scale(1.02);
+}
+
+/* Tier-specific Colors */
+.basic-tier .cta-button { background: #6c757d; }
+.silver-tier .cta-button { background: #adb5bd; }
+.gold-tier .cta-button { background: #ffd700; color: #2b2d42; }
+.platinum-tier .cta-button { background: #e5e4e2; color: #2b2d42; }
+.diamond-tier .cta-button { background: #b9f2ff; color: #2b2d42; }
+
+.basic-tier .cta-button:hover { background: #5a6268; }
+.silver-tier .cta-button:hover { background: #9aa0a6; }
+.gold-tier .cta-button:hover { background: #e6c300; }
+.platinum-tier .cta-button:hover { background: #d4d3d2; }
+.diamond-tier .cta-button:hover { background: #9ee7ff; }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .plan-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}
+/* Add to style.css */
+.mgm {
+  border-radius: 7px;
+  position: fixed;
+  z-index: 90;
+  bottom: 80px;
+  right: 50px;
+  background: #fff;
+  padding: 10px 27px;
+  box-shadow: 0px 5px 13px 0px rgba(0,0,0,.3);
+}

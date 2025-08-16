@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Registration</title>
+    <link rel="stylesheet" href="loginstyle.css">
+    <style>
+        .admin-features {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid #FFD700;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <i class="fas fa-shield-alt"></i>
+            <h1>Admin Registration</h1>
+        </div>
+        
+        <form id="adminRegisterForm">
+            <div class="admin-features">
+                <p><i class="fas fa-lock"></i> Requires special admin registration code</p>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-key"></i>
+                <input type="password" id="adminCode" placeholder="Admin Registration Code" required>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="username" placeholder="Admin Username" required>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" placeholder="Admin Email" required>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+            
+            <button type="submit" class="btn-login">
+                <span>Create Admin Account</span>
+                <div class="loader" id="loader"></div>
+            </button>
+            
+            <div class="links">
+                <a href="index.html">Back to Login</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('adminRegisterForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const adminCode = document.getElementById('adminCode').value;
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const loader = document.getElementById('loader');
+            
+            loader.style.display = 'block';
+
+            try {
+                const response =

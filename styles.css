@@ -1,0 +1,34 @@
+/* Accessibility */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Investment Cards */
+.investment-card {
+    transition: transform 0.3s ease;
+}
+
+.investment-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Color Contrast */
+.btn-primary {
+    background-color: #2962FF;
+    border-color: #2962FF;
+}
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+    .navbar-collapse {
+        padding: 1rem;
+    }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Portal - Login</title>
+    <link rel="stylesheet" href="loginstyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+	  <style>
+        /* Previous styles remain unchanged */
+        /* Add loading animation */
+        .loader {
+            display: none;
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid #FFD700;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="login-container">
+        <div class="logo">
+            <i class="fas fa-lock"></i>
+            <h1>HILTONFX</h1>
+        </div>
+        
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="username" placeholder="Username" required>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-key"></i>
+                <input type="password" id="password" placeholder="Password" required>
+                <div class="loader" id="loader"></div>
+            </div>
+            
+            <button type="submit" class="btn-login">
+                <span id="buttonText">Sign In</span>
+            </button>
+            
+            <div class="divider">OR</div>
+            
+            <a href="#" class="btn-login google-login">
+                <i class="fab fa-google"></i>
+                Sign In with Google
+            </a>
+
+            <div class="links">
+                <a href="register.html">Create Account</a>
+                <a href="#">Forgot Password?</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            const loader = document.getElementById('loader');
+            const buttonText = document.getElementById('buttonText');
+            
+            // Show loading animation
+            loader.style.display = 'block';
+            buttonText.textContent = 'Authenticating...';
+
+            // Simulate server response (replace with actual AJAX call)
+            setTimeout(() => {
+                // Basic validation
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+
+                if(username && password) {
+                    // Store user session (for demonstration)
+                    localStorage.setItem('loggedIn', 'true');
+                    
+                    // Redirect to dashboard
+                    window.location.href = 'dash.html';
+                } else {
+                    alert('Please fill in all fields');
+                    loader.style.display = 'none';
+                    buttonText.textContent = 'Sign In';
+                }
+            }, 1500);
+        }
+
+        // Check if already logged in
+        if(localStorage.getItem('loggedIn')) {
+            window.location.href = 'dash.html';
+        }
+    </script>
+</body>
+</html>
